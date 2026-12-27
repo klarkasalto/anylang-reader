@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1b1712">
+<title>AnyLang Reader</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="library" class="screen active">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-es">AnyLang Reader</span>
+      <span class="brand-ru">тексты по уровням A1–C2</span>
+    </div>
+    <div class="top-actions">
+      <button id="favoritesBtn" class="icon-btn" title="Избранные книги">♡</button>
+      <button id="savedBtn" class="icon-btn" title="Мой словарь">★</button>
+    </div>
+  </header>
+
+  <div class="library-actions">
+    <button id="addBookBtn" class="btn primary">+ Добавить книгу</button>
+    <input type="file" id="fileInput" accept=".txt,.epub,text/plain,application/epub+zip" hidden>
+  </div>
+
+  <section class="anylang-section">
+    <div class="section-heading">
+      <div>
+        <h2>Тексты AnyLang</h2>
+        <p>Книги на испанском с сайта anylang.net</p>
+      </div>
+      <button id="refreshAnyLang" class="icon-btn" title="Обновить каталог">↻</button>
+    </div>
+    <div id="levelFilters" class="level-filters">
+      <button class="level-btn selected" data-level="all">Все</button>
+      <button class="level-btn" data-level="A1">A1</button>
+      <button class="level-btn" data-level="A2">A2</button>
+      <button class="level-btn" data-level="B1">B1</button>
+      <button class="level-btn" data-level="B2">B2</button>
+      <button class="level-btn" data-level="C1">C1</button>
+      <button class="level-btn" data-level="C2">C2</button>
+      <button class="level-btn" data-level="favorites">♡ Избранное</button>
+    </div>
+    <div id="anylangStatus" class="anylang-status">Загрузка каталога…</div>
+    <div id="anylangList" class="anylang-list"></div>
+  </section>
+
+  <div id="bookList" class="book-list"></div>
+
+  <div id="emptyState" class="empty-state">
+    <div class="empty-emoji">📖</div>
+    <p>Пока нет книг. Добавьте файл <b>.txt</b> или <b>.epub</b> — или откройте встроенный пример.</p>
+  </div>
+</div>
+
+<div id="reader" class="screen">
+  <header class="reader-header">
+    <button id="backBtn" class="icon-btn back" title="Библиотека">←</button>
+    <div id="readerTitle" class="reader-title"></div>
+    <button id="menuBtn" class="icon-btn" title="Настройки">Aa</button>
+  </header>
+  <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+  <main id="content" class="content" lang="es"></main>
+</div>
+
+<div id="settings" class="popover hidden">
+  <div class="popover-row">
+    <span>Размер текста</span>
+    <div class="stepper">
+      <button id="fontDec" class="icon-btn">A−</button>
+      <span id="fontValue">20</span>
+      <button id="fontInc" class="icon-btn">A+</button>
+    </div>
+  </div>
+  <div class="popover-row">
+    <span>Тема</span>
+    <div class="theme-picker">
+      <button class="swatch" data-theme="light" title="Светлая"></button>
+      <button class="swatch" data-theme="sepia" title="Сепия"></button>
+      <button class="swatch" data-theme="dark" title="Тёмная"></button>
+    </div>
+  </div>
+  <div class="popover-row">
+    <span>Интервал</span>
+    <div class="stepper">
+      <button id="lineDec" class="icon-btn">−</button>
+      <span id="lineValue">1.6</span>
+      <button id="lineInc" class="icon-btn">+</button>
+    </div>
+  </div>
+</div>
+
+<div id="sheet" class="sheet hidden">
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel">
+    <div class="sheet-handle"></div>
+    <div class="sheet-body">
+      <div class="word-head">
+        <div class="word-head-text">
+          <div id="wWord" class="w-word"></div>
+          <div id="wPos" class="w-pos"></div>
+        </div>
+        <button id="speakBtn" class="icon-btn round" title="Произнести">🔊</button>
+      </div>
+
+      <div id="wOffline" class="w-offline"></div>
+
+      <div class="section-label">Предложение</div>
+      <div id="wContext" class="w-context"></div>
+
+      <div class="section-label">Перевод фразы</div>
+      <div id="wTranslation" class="w-translation"></div>
+
+      <div class="word-actions">
+        <button id="copyBtn" class="btn ghost">Копировать</button>
+        <button id="saveWordBtn" class="btn ghost">В словарь ★</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="savedWords" class="modal hidden">
+  <div class="modal-backdrop" data-close-saved></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2>Мой словарь</h2>
+      <button id="closeSavedBtn" class="icon-btn" data-close-saved>✕</button>
+    </div>
+    <div id="savedList" class="saved-list"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<div id="loading" class="loading hidden"><div class="spinner"></div></div>
+
+<script src="dictionary.js"></script>
+<script src="epub.js"></script>
+<script src="anylang.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

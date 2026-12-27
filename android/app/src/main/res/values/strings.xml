@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AnyLang Reader</string>
+    <string name="title_activity_main">AnyLang Reader</string>
+    <string name="package_name">com.neurolab.anylangreader</string>
+    <string name="custom_url_scheme">com.neurolab.anylangreader</string>
+</resources>

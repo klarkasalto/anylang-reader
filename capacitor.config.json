@@ -1,0 +1,13 @@
+{
+  "appId": "com.neurolab.anylangreader",
+  "appName": "AnyLang Reader",
+  "webDir": "www",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
